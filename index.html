@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalmeer Audio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AUDIO VAN EMOTIES</h1>
+        <p>Kies een emotie om het bijbehorende geluid af te spelen:</p>
+
+        <div class="audio-buttons">
+            <div class="audio-item">
+                <button onclick="playAudio('afkeer')">Afkeer</button>
+                <audio id="afkeer" src="audio/afkeer.mp3"></audio>
+            </div>
+            <div class="audio-item">
+                <button onclick="playAudio('bang')">Bang</button>
+                <audio id="bang" src="audio/bang.mp3"></audio>
+            </div>
+            <div class="audio-item">
+                <button onclick="playAudio('blij')">Blij</button>
+                <audio id="blij" src="audio/blij.mp3"></audio>
+            </div>
+            <div class="audio-item">
+                <button onclick="playAudio('verdrietig')">Verdrietig</button>
+                <audio id="verdrietig" src="audio/verdrietig.mp3"></audio>
+            </div>
+            <div class="audio-item">
+                <button onclick="playAudio('boos')">Boos</button>
+                <audio id="boos" src="audio/boos.mp3"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    
+        function playAudio(id) {
+            const audios = ['afkeer', 'bang', 'blij', 'verdrietig', 'boos'];
+            audios.forEach(a => {
+                const audio = document.getElementById(a);
+                if(a === id){
+                    audio.play();
+                } else {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
